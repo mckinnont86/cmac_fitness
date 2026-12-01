@@ -3,20 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Youth Athlete Training Plan — June to October & Beyond</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex, nofollow">
+<title>Youth Athlete Training Plan — 4 Phases</title>
+<meta name="description" content="A 16-week youth training plan in four 4-week phases: strength, cardio and daily movement, with a progress tracker.">
+<meta property="og:title" content="Youth Athlete Training Plan — 4 Phases">
+<meta property="og:description" content="A 16-week youth training plan in four 4-week phases: strength, cardio and daily movement.">
+<meta name="theme-color" content="#0d5c3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230d5c3a'/%3E%3Cpath d='M30 52l14 14 26-30' stroke='%237ee8b8' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root {
     --green-deep: #0d5c3a;
     --green-mid: #1a7a52;
     --green-bright: #2ea86e;
     --green-pale: #edf9f4;
-    --amber: #e8870a;
+    --amber: #e8870a;          /* decorative fills/borders only */
+    --amber-strong: #b45f00;   /* fills behind white text */
+    --amber-text: #9a5400;     /* amber-coloured text */
     --amber-light: #fef3e0;
     --purple-light: #f0ecfc;
     --slate: #2d3748;
     --slate-mid: #4a5568;
-    --slate-light: #718096;
+    --slate-light: #5a6678;
+    --dot-border: #718096;
     --bg: #f7f9f7;
     --white: #ffffff;
     --border: #e2e8f0;
@@ -25,6 +36,9 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--slate); min-height: 100vh; line-height: 1.6; }
+  button { font-family: inherit; }
+  :focus-visible { outline: 3px solid var(--green-mid); outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
   /* HERO */
   .hero { background: var(--green-deep); padding: 56px 32px 48px; text-align: center; position: relative; overflow: hidden; }
@@ -32,74 +46,86 @@
   .hero-badge { display: inline-block; background: rgba(46,168,110,0.18); border: 1px solid rgba(46,168,110,0.38); color: #7ee8b8; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 14px; border-radius: 99px; margin-bottom: 20px; }
   .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); color: #fff; line-height: 1.15; margin-bottom: 12px; position: relative; }
   .hero h1 em { font-style: italic; color: #7ee8b8; }
-  .hero p { font-size: 15px; color: rgba(255,255,255,0.62); max-width: 520px; margin: 0 auto 32px; }
+  .hero p { font-size: 15px; color: rgba(255,255,255,0.85); max-width: 520px; margin: 0 auto 32px; position: relative; }
   .hero-stats { display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; position: relative; }
   .hero-stat .num { display: block; font-family: 'DM Serif Display', serif; font-size: 2rem; color: #7ee8b8; line-height: 1; }
-  .hero-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.48); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+  .hero-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
 
-  /* TOP NAV — months row + tracker row */
+  /* TOP NAV — phase tabs + tracker tab */
   .nav-wrap { max-width: 920px; margin: 0 auto; padding: 28px 24px 0; }
   .top-tabs { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-  .month-tabs-row { display: flex; }
-  .tl-month { flex: 1; padding: 13px 8px; text-align: center; cursor: pointer; transition: all 0.18s; border-right: 1px solid var(--border); min-width: 0; }
-  .tl-month:last-child { border-right: none; }
+  .phase-tabs-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); }
+  .tl-month { background: var(--white); color: var(--slate); border: 0; padding: 12px 8px; text-align: center; cursor: pointer; transition: background 0.18s; min-width: 0; min-height: 56px; }
   .tl-month:hover { background: var(--green-pale); }
   .tl-month.active { background: var(--green-mid); color: white; }
   .tl-month .tl-name { font-size: 12px; font-weight: 600; display: block; }
-  .tl-month .tl-phase { font-size: 9px; opacity: 0.62; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
-  .tl-month .tl-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); margin: 5px auto 0; transition: background 0.2s; }
-  .tl-month.active .tl-dot { background: #7ee8b8; }
-  .tracker-tab { width: 100%; padding: 10px 20px; text-align: center; cursor: pointer; transition: all 0.18s; background: #f8f8f8; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .tl-month .tl-phase { display: block; font-size: 10px; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 1px; }
+  .tl-month .tl-date { display: block; font-size: 11px; margin-top: 3px; color: var(--slate-mid); }
+  .tl-month.active .tl-date { color: #fff; }
+  .tl-now { display: inline-block; font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; background: var(--green-pale); color: var(--green-deep); border-radius: 99px; padding: 0 6px; margin-left: 4px; vertical-align: 1px; }
+  .tl-month.active .tl-now { background: #7ee8b8; color: var(--green-deep); }
+  .tracker-tab { width: 100%; border: 0; border-top: 1px solid var(--border); padding: 10px 20px; min-height: 44px; text-align: center; cursor: pointer; transition: background 0.18s; background: #f8f8f8; color: var(--slate); display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
   .tracker-tab:hover { background: #fff3e0; }
-  .tracker-tab.active { background: var(--amber); color: white; }
+  .tracker-tab.active { background: var(--amber-strong); color: white; }
   .tracker-tab .tl-name { font-size: 12px; font-weight: 600; }
-  .tracker-tab .tl-phase { font-size: 10px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.06em; }
+  .tracker-tab .tl-phase { font-size: 10px; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.06em; }
 
   .main { max-width: 920px; margin: 0 auto; padding: 24px 24px 64px; }
+  .main:focus { outline: none; }
 
-  /* MONTH HEADER */
+  /* PHASE HEADER */
   .month-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding: 20px 24px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); border-left: 4px solid var(--green-bright); }
-  .month-header-left h2 { font-family: 'DM Serif Display', serif; font-size: 1.7rem; color: var(--slate); line-height: 1.2; }
+  .month-header-left { flex: 1 1 300px; min-width: 0; }
+  .month-header-left h2 { font-family: 'DM Serif Display', serif; font-size: 1.7rem; font-weight: 400; color: var(--slate); line-height: 1.2; }
+  .month-header-left h2:focus { outline: none; }
+  .phase-dates { font-size: 13px; font-weight: 600; color: var(--slate-mid); margin-top: 4px; }
   .month-header-left .phase-tag { display: inline-block; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 99px; margin-top: 6px; }
   .month-header-left .focus-line { font-size: 13px; color: var(--slate-light); margin-top: 8px; max-width: 500px; line-height: 1.55; }
   .coach-tip { background: var(--green-pale); border: 1px solid rgba(46,168,110,0.2); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; color: var(--green-deep); max-width: 280px; line-height: 1.6; }
   .coach-tip strong { font-weight: 600; display: block; margin-bottom: 3px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--green-mid); }
 
   .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--slate-light); margin-bottom: 10px; margin-top: 20px; }
+  .section-label.flush { margin-top: 0; }
 
-  /* WEEK GRID */
+  /* WEEK GRID (7 columns on desktop, stacked list on phones) */
   .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--white); margin-bottom: 20px; width: 100%; }
   .wg-head { display: contents; }
-  .wg-head span { background: var(--slate); color: rgba(255,255,255,0.68); text-align: center; padding: 8px 2px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; border-right: 1px solid rgba(255,255,255,0.07); }
+  .wg-head span { background: var(--slate); color: rgba(255,255,255,0.8); text-align: center; padding: 8px 2px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; border-right: 1px solid rgba(255,255,255,0.07); }
   .wg-head span:last-child { border-right: none; }
   .wg-cell { padding: 8px 3px 9px; text-align: center; border-right: 1px solid var(--border); border-top: 1px solid var(--border); min-height: 110px; display: flex; flex-direction: column; align-items: center; gap: 2px; overflow: hidden; }
   .wg-cell:last-child { border-right: none; }
   .wg-cell.rest-day { background: #fafafa; }
+  .wg-day { display: none; }
+  .wg-text { display: contents; }
   .wg-emoji { font-size: 16px; }
-  .wg-main { font-size: 9.5px; color: var(--slate-mid); line-height: 1.25; font-weight: 500; word-break: break-word; }
-  .wg-cardio { font-size: 8.5px; color: var(--green-mid); line-height: 1.25; margin-top: 1px; font-style: italic; word-break: break-word; }
-  .wg-badge { font-size: 8px; font-weight: 600; padding: 2px 4px; border-radius: 99px; letter-spacing: 0.02em; text-transform: uppercase; margin-top: 2px; }
+  .wg-main { font-size: 10px; color: var(--slate-mid); line-height: 1.25; font-weight: 500; word-break: break-word; }
+  .wg-cardio { font-size: 9.5px; color: var(--green-mid); line-height: 1.25; margin-top: 1px; font-style: italic; word-break: break-word; }
+  .wg-badge { font-size: 8.5px; font-weight: 600; padding: 2px 4px; border-radius: 99px; letter-spacing: 0.02em; text-transform: uppercase; margin-top: 2px; }
 
-
-  .day-short { display: none; }
-  .day-full { display: inline; }
   .daily-cardio-card { background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--green-bright); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 14px; }
   .dc-title { font-size: 12px; font-weight: 600; color: var(--green-deep); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
   .dc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
   .dc-item { background: var(--green-pale); border: 1px solid rgba(46,168,110,0.18); border-radius: var(--radius-sm); padding: 9px 12px; font-size: 12px; color: var(--slate-mid); line-height: 1.45; }
   .dc-item .dc-day { font-weight: 600; color: var(--green-deep); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+  .winter-note { margin-top: 10px; font-size: 12.5px; color: var(--slate-mid); background: #eef4fb; border: 1px solid #d3e2f3; border-radius: var(--radius-sm); padding: 9px 12px; line-height: 1.5; }
+  .winter-note strong { color: #1d4f86; font-weight: 600; }
 
   /* WORKOUT CARDS */
   .cards-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 14px; }
   .workout-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
   .wc-header { padding: 12px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
   .wc-icon { width: 32px; height: 32px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .wc-icon.blue { background: #dbeafe; }
+  .wc-icon.green { background: #dcfce7; }
+  .wc-icon.purple { background: var(--purple-light); }
   .wc-title { font-size: 13px; font-weight: 600; color: var(--slate); }
   .wc-sub { font-size: 11px; color: var(--slate-light); margin-top: 1px; }
   .wc-body { padding: 0 16px 14px; }
   .wc-item { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--slate-mid); line-height: 1.45; }
   .wc-item:last-child { border-bottom: none; }
   .wc-dot-ind { width: 6px; height: 6px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .wc-dot-ind.blue { background: #378ADD; }
+  .wc-dot-ind.green { background: var(--green-bright); }
 
   /* PREHAB */
   .prehab-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 14px; }
@@ -112,75 +138,76 @@
   .prehab-item:last-child { border-bottom: none; }
 
   /* OUTDOOR */
-  .outdoor-card { background: var(--amber-light, #fef3e0); border: 1px solid rgba(232,135,10,0.18); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 14px; }
-  .oc-title { font-size: 12px; font-weight: 600; color: var(--amber); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+  .outdoor-card { background: var(--amber-light); border: 1px solid rgba(232,135,10,0.18); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 14px; }
+  .oc-title { font-size: 12px; font-weight: 600; color: var(--amber-text); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .chip { background: var(--white); border: 1px solid rgba(232,135,10,0.22); border-radius: 99px; padding: 4px 12px; font-size: 12px; color: var(--slate-mid); }
 
-  /* RACE WEEK */
-  .race-week-card { background: #fffbf0; border: 1px solid rgba(232,135,10,0.3); border-left: 4px solid var(--amber); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 14px; }
-  .rw-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; color: var(--amber); margin-bottom: 10px; }
-  .rw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
-  .rw-item { background: var(--white); border: 1px solid rgba(232,135,10,0.18); border-radius: var(--radius-sm); padding: 9px 12px; font-size: 12px; color: var(--slate-mid); line-height: 1.45; }
-  .rw-item .rw-day { font-weight: 600; color: #854F0B; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
-
   /* ONGOING BANNER */
   .ongoing-banner { background: var(--green-deep); border-radius: var(--radius); padding: 32px 28px; text-align: center; color: white; margin-top: 8px; }
-  .ongoing-banner h3 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 10px; }
-  .ongoing-banner p { font-size: 13.5px; color: rgba(255,255,255,0.68); line-height: 1.7; max-width: 540px; margin: 0 auto 20px; }
-  .ongoing-banner .monthly-10k { display: inline-block; background: rgba(46,168,110,0.25); border: 1px solid rgba(126,232,184,0.4); color: #7ee8b8; font-size: 13px; font-weight: 600; padding: 10px 22px; border-radius: 99px; letter-spacing: 0.03em; }
+  .ongoing-banner h3 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.6rem; margin-bottom: 10px; }
+  .ongoing-banner p { font-size: 13.5px; color: rgba(255,255,255,0.85); line-height: 1.7; max-width: 540px; margin: 0 auto; }
 
   /* NAV BUTTONS */
   .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; flex-wrap: wrap; gap: 10px; }
-  .nav-btn { background: var(--green-mid); color: white; border: none; padding: 10px 22px; border-radius: 99px; font-size: 13px; font-family: inherit; font-weight: 600; cursor: pointer; letter-spacing: 0.02em; transition: background 0.15s; }
+  .nav-btn { background: var(--green-mid); color: white; border: none; padding: 10px 22px; min-height: 44px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; letter-spacing: 0.02em; transition: background 0.15s; }
   .nav-btn:hover { background: var(--green-deep); }
   .nav-btn.ghost { background: transparent; color: var(--slate-mid); border: 1px solid var(--border); }
   .nav-btn.ghost:hover { background: var(--bg); }
 
   /* ===== TRACKER ===== */
-  .tracker-wrap { padding: 0; }
   .tracker-header { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 20px; border-left: 4px solid var(--amber); }
-  .tracker-header h2 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: var(--slate); }
-  .tracker-header p { font-size: 13px; color: var(--slate-light); margin-top: 6px; line-height: 1.55; max-width: 560px; }
+  .tracker-header h2 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.6rem; color: var(--slate); }
+  .tracker-header h2:focus { outline: none; }
+  .tracker-header p { font-size: 13px; color: var(--slate-light); margin-top: 6px; line-height: 1.55; max-width: 600px; }
+  .storage-warn { margin-top: 10px; font-size: 12.5px; color: var(--amber-text); background: var(--amber-light); border: 1px solid rgba(232,135,10,0.3); border-radius: var(--radius-sm); padding: 8px 12px; }
   .tracker-legend { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
   .tleg-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--slate-mid); }
   .tleg-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .tleg-dot.done { background: var(--green-bright); }
+  .tleg-dot.rest { background: var(--amber-strong); }
+  .tleg-dot.todo { background: var(--border); border: 1.5px solid var(--dot-border); }
+  .tleg-dot.today { background: var(--white); border: 2px solid var(--green-mid); border-radius: 3px; }
 
   .tracker-month-block { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 16px; }
-  .tmb-header { padding: 12px 18px; background: var(--slate); color: white; display: flex; align-items: center; justify-content: space-between; }
-  .tmb-header-left { display: flex; align-items: center; gap: 10px; }
-  .tmb-title { font-size: 14px; font-weight: 600; }
-  .tmb-phase { font-size: 10px; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.06em; }
+  .tmb-header { padding: 8px 12px 8px 6px; background: var(--slate); color: white; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .tmb-toggle { background: transparent; border: 0; color: inherit; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: left; padding: 6px 8px; min-height: 44px; border-radius: var(--radius-sm); flex: 1 1 200px; }
+  .tmb-toggle:hover { background: rgba(255,255,255,0.06); }
+  .tmb-chev { font-size: 12px; transition: transform 0.15s; display: inline-block; width: 12px; }
+  .tmb-toggle[aria-expanded="true"] .tmb-chev { transform: rotate(90deg); }
+  .tmb-title { display: block; font-size: 14px; font-weight: 600; }
+  .tmb-phase { display: block; font-size: 11px; opacity: 0.85; letter-spacing: 0.03em; }
+  .tmb-right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+  .tmb-stats { text-align: right; }
   .tmb-progress { font-size: 12px; color: #7ee8b8; font-weight: 600; }
+  .tmb-pct { font-size: 10px; opacity: 0.85; text-transform: uppercase; letter-spacing: .06em; }
+  .tracker-pb { padding: 10px 18px; background: #f8faf8; border-bottom: 1px solid var(--border); }
+  .tmb-body[hidden] { display: none; }
 
   .tracker-week { border-top: 1px solid var(--border); }
-  .tracker-week-header { padding: 8px 18px; background: #f8faf8; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .tracker-week:first-child { border-top: none; }
+  .tracker-week-header { padding: 8px 18px; background: #f8faf8; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .twh-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate-light); }
-  .twh-count { font-size: 11px; color: var(--green-mid); font-weight: 600; }
+  .twh-count { font-size: 11px; color: var(--green-mid); font-weight: 600; white-space: nowrap; }
 
   .tracker-days { display: grid; grid-template-columns: repeat(7, 1fr); }
-  .tracker-day { padding: 10px 6px; text-align: center; border-right: 1px solid var(--border); }
+  .tracker-day { background: var(--white); color: inherit; border: 0; border-right: 1px solid var(--border); padding: 8px 2px 6px; min-height: 44px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
   .tracker-day:last-child { border-right: none; }
+  .tracker-day:hover { background: var(--green-pale); }
   .tracker-day.rest-bg { background: #fafafa; }
-  .td-name { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-light); margin-bottom: 6px; }
-  .td-type { font-size: 9px; color: var(--slate-light); margin-bottom: 6px; line-height: 1.3; }
-  .td-dot {
-    width: 22px; height: 22px; border-radius: 50%;
-    border: 1.5px solid #cbd5e0;
-    background: transparent;
-    cursor: pointer;
-    transition: all 0.15s;
-    margin: 3px auto;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px;
-  }
-  .td-dot:hover { border-color: var(--green-bright); background: var(--green-pale); }
-  .td-dot.done { background: var(--green-bright); border-color: var(--green-bright); color: white; }
-  .td-dot.done-rest { background: var(--amber); border-color: var(--amber); color: white; }
-  .td-dot.done::after { content: '✓'; }
-  .td-dot.done-rest::after { content: '✓'; }
+  .tracker-day.today { box-shadow: inset 0 0 0 2px var(--green-mid); }
+  .tracker-day:focus-visible { outline-offset: -3px; }
+  .td-name { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-light); }
+  .td-date { font-size: 11px; font-weight: 600; color: var(--slate); white-space: nowrap; }
+  .td-type { font-size: 10px; color: var(--slate-light); line-height: 1.3; overflow-wrap: anywhere; }
+  .td-dot { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--dot-border); background: transparent; transition: all 0.15s; margin: 3px auto 0; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+  .tracker-day:hover .td-dot { border-color: var(--green-bright); }
+  .tracker-day.done .td-dot { background: var(--green-bright); border-color: var(--green-bright); color: white; }
+  .tracker-day.done.rest-bg .td-dot { background: var(--amber-strong); border-color: var(--amber-strong); }
+  .tracker-day.done .td-dot::after { content: '✓'; }
 
-  .tracker-summary { padding: 14px 18px; background: var(--green-pale); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .tracker-summary { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-top: 4px; }
+  .ts-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 8px; }
   .ts-stat { text-align: center; }
   .ts-num { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--green-deep); display: block; }
   .ts-label { font-size: 10px; color: var(--slate-light); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -188,505 +215,632 @@
   .ts-bar-label { font-size: 10px; color: var(--slate-light); margin-bottom: 4px; display: flex; justify-content: space-between; }
   .ts-bar-track { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
   .ts-bar-fill { height: 100%; background: var(--green-bright); border-radius: 99px; transition: width 0.3s; }
-  .reset-btn { background: transparent; border: 1px solid rgba(232,135,10,0.3); color: var(--amber); font-size: 11px; padding: 4px 10px; border-radius: 99px; cursor: pointer; font-family: inherit; }
-  .reset-btn:hover { background: var(--amber-light, #fef3e0); }
+  .reset-btn { background: transparent; border: 1px solid rgba(254,243,224,0.6); color: #ffd9a8; font-size: 12px; padding: 6px 14px; min-height: 36px; border-radius: 99px; cursor: pointer; }
+  .reset-btn:hover { background: rgba(255,255,255,0.08); }
 
   @media (max-width: 680px) {
-    .hero { padding: 40px 20px 36px; }
+    .hero { padding: 40px 16px 36px; }
     .hero-stats { gap: 20px; }
-    .month-header { flex-direction: column; }
+    .nav-wrap { padding: 20px 16px 0; }
+    .main { padding: 20px 16px 56px; }
+    .month-header { flex-direction: column; padding: 18px 16px; }
+    .month-header-left { flex-basis: auto; }
     .coach-tip { max-width: 100%; }
     .prehab-grid { grid-template-columns: 1fr 1fr; }
     .dc-grid { grid-template-columns: 1fr; }
     .rw-grid { grid-template-columns: 1fr; }
-    .tracker-days { grid-template-columns: repeat(7, 1fr); }
-    .td-dot { width: 18px; height: 18px; font-size: 9px; }
+    .tracker-header { padding: 18px 16px; }
+    .tracker-week-header { padding: 8px 12px; }
+    .td-dot { width: 20px; height: 20px; font-size: 10px; }
     .tracker-tab { padding: 10px 8px; }
-    .day-short { display: inline; }
-    .day-full { display: none; }
-    /* week grid — shrink everything to keep all 7 days on screen */
-    .wg-head span { font-size: 7.5px; padding: 6px 1px; letter-spacing: 0; }
-    .wg-cell { padding: 5px 2px 6px; min-height: 0; gap: 2px; }
-    .wg-emoji { font-size: 13px; }
-    .wg-main { font-size: 7.5px; line-height: 1.2; }
-    .wg-cardio { font-size: 7px; display: none; }
-    .wg-badge { font-size: 7px; padding: 1px 3px; }
+    /* week grid becomes a stacked list: one row per day */
+    .week-grid { display: block; }
+    .wg-head { display: none; }
+    .wg-cell { flex-direction: row; align-items: center; text-align: left; min-height: 0; padding: 10px 12px; gap: 10px; border-right: none; }
+    .wg-cell:first-of-type { border-top: none; }
+    .wg-day { display: block; width: 34px; flex-shrink: 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--slate-mid); }
+    .wg-emoji { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; }
+    .wg-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    .wg-main { font-size: 13.5px; line-height: 1.3; }
+    .wg-cardio { font-size: 12.5px; line-height: 1.3; }
+    .wg-badge { font-size: 10px; padding: 2px 8px; margin-top: 0; flex-shrink: 0; }
+  }
+  @media (max-width: 520px) {
+    .phase-tabs-row { grid-template-columns: repeat(2, 1fr); }
+    .tracker-days { gap: 0; }
+    .tracker-day { padding: 7px 1px 5px; }
+    .td-name { letter-spacing: 0; }
+    .td-type { font-size: 9.5px; }
+    .tmb-right { width: 100%; justify-content: space-between; padding-left: 8px; }
+    .tmb-stats { text-align: left; }
   }
 </style>
 </head>
 <body>
 
 <div class="hero">
-  <div class="hero-badge">Youth Athlete · Age 10</div>
+  <div class="hero-badge">Youth Athlete</div>
   <h1>The Start of a<br><em>Fit, Active Life</em></h1>
-  <p>Bodyweight, bands & light dumbbells · Daily movement · Run/walk building to continuous running · June through October and well beyond</p>
+  <p id="hero-blurb">Bodyweight, bands &amp; light dumbbells · Daily movement · Run/walk building to continuous running · Dec 1, 2026 – Mar 22, 2027, then keep going</p>
   <div class="hero-stats">
-    <div class="hero-stat"><span class="num">5</span><span class="lbl">Months</span></div>
-    <div class="hero-stat"><span class="num">10K</span><span class="lbl">Monthly Goal</span></div>
+    <div class="hero-stat"><span class="num" id="stat-phases">4</span><span class="lbl">Phases</span></div>
+    <div class="hero-stat"><span class="num" id="stat-weeks">16</span><span class="lbl">Weeks</span></div>
     <div class="hero-stat"><span class="num">7</span><span class="lbl">Active Days</span></div>
-    <div class="hero-stat"><span class="num">∞</span><span class="lbl">From Here</span></div>
   </div>
 </div>
 
 <div class="nav-wrap">
-  <div class="top-tabs" id="top-tabs"></div>
+  <div class="top-tabs" id="top-tabs" role="tablist" aria-label="Training phases and tracker"></div>
 </div>
 
-<div class="main" id="main-content"></div>
+<div class="main" id="main-content" role="tabpanel" tabindex="-1"></div>
 
 <script>
-// ── STORAGE ──────────────────────────────────────────────────────────────────
-// trackData[monthIdx][weekIdx][dayIdx] = true/false
-// Stored in localStorage as JSON string
-const STORE_KEY = 'ytp_track_v1';
-function loadTrack() {
-  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e) { return {}; }
+// ── DATES ────────────────────────────────────────────────────────────────────
+// Four 4-week phases. Phase 1 starts PLAN_START; each phase is exactly 28 days.
+const PLAN_START = '2026-12-01';
+const WEEKS_PER_PHASE = 4;
+const DAYS_PER_PHASE = WEEKS_PER_PHASE * 7;
+const DAY_MS = 86400000;
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WEEKDAY_FULL = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+const pad2 = n => String(n).padStart(2, '0');
+// ISO dates are handled as UTC midnights so day arithmetic never trips on DST.
+function isoToUTC(iso) { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); }
+function utcToIso(t) { const d = new Date(t); return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`; }
+function addDays(iso, n) { return utcToIso(isoToUTC(iso) + n * DAY_MS); }
+function fmtDate(iso, withYear) {
+  const d = new Date(isoToUTC(iso));
+  return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}` + (withYear ? `, ${d.getUTCFullYear()}` : '');
 }
-function saveTrack(d) {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch(e) {}
+// Short range for tabs: "Dec 1–28" or "Dec 29 – Jan 25"
+function fmtRangeShort(a, b) {
+  const da = new Date(isoToUTC(a)), db = new Date(isoToUTC(b));
+  return da.getUTCMonth() === db.getUTCMonth()
+    ? `${MON[da.getUTCMonth()]} ${da.getUTCDate()}–${db.getUTCDate()}`
+    : `${fmtDate(a)} – ${fmtDate(b)}`;
+}
+function fmtRangeLong(a, b) {
+  const sameYear = a.slice(0, 4) === b.slice(0, 4);
+  return `${fmtDate(a, !sameYear)} – ${fmtDate(b, true)}`;
+}
+// Mon=0 … Sun=6, matching each phase's `week` template order
+function planDayIdx(iso) { return (new Date(isoToUTC(iso)).getUTCDay() + 6) % 7; }
+function localTodayIso() { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+
+// ── STORAGE ──────────────────────────────────────────────────────────────────
+// trackData = { 'YYYY-MM-DD': true } — keyed by real date, so it never depends
+// on phase order. New key: the old June–October data (ytp_track_v1) no longer maps
+// and is left untouched.
+const STORE_KEY = 'ytp_track_v2_phases';
+const store = (() => {
+  const mem = {};
+  let ls = null;
+  try {
+    ls = window.localStorage;
+    const t = '__ytp_probe__';
+    ls.setItem(t, '1'); ls.removeItem(t);
+  } catch (e) { ls = null; }
+  return {
+    persistent: !!ls,
+    get(k) {
+      if (ls) { try { return ls.getItem(k); } catch (e) { /* fall through */ } }
+      return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+    },
+    set(k, v) {
+      mem[k] = v;
+      if (!ls) return false;
+      try { ls.setItem(k, v); return true; } catch (e) { return false; }
+    }
+  };
+})();
+let saveFailed = !store.persistent;
+
+function loadTrack() {
+  try {
+    const d = JSON.parse(store.get(STORE_KEY));
+    if (!d || typeof d !== 'object' || Array.isArray(d)) return {};
+    const clean = {};
+    Object.keys(d).forEach(k => { if (/^\d{4}-\d{2}-\d{2}$/.test(k) && d[k] === true) clean[k] = true; });
+    return clean;
+  } catch (e) { return {}; }
+}
+function saveTrack() {
+  let json = '{}';
+  try { json = JSON.stringify(trackData); } catch (e) { /* keep '{}' */ }
+  if (!store.set(STORE_KEY, json) && !saveFailed) { saveFailed = true; showStorageWarning(); }
 }
 let trackData = loadTrack();
-function getCell(mi, wi, di) {
-  return !!(trackData[mi] && trackData[mi][wi] && trackData[mi][wi][di]);
-}
-function toggleCell(mi, wi, di) {
-  if (!trackData[mi]) trackData[mi] = {};
-  if (!trackData[mi][wi]) trackData[mi][wi] = {};
-  trackData[mi][wi][di] = !trackData[mi][wi][di];
-  saveTrack(trackData);
-}
-function resetMonth(mi) {
-  trackData[mi] = {};
-  saveTrack(trackData);
+function isDone(iso) { return trackData[iso] === true; }
+function toggleDay(iso) {
+  if (isDone(iso)) delete trackData[iso]; else trackData[iso] = true;
+  saveTrack();
 }
 
 // ── DATA ──────────────────────────────────────────────────────────────────────
-const MONTHS = [
+const PHASES = [
   {
-    name: "June", days: 30, phase: "Foundation", phaseColor: "#3B6D11", phaseBg: "#EAF3DE", accentColor: "#2ea86e",
-    focus: "Build the habit across all three pillars — strength, cardio, and daily movement. Quality over quantity. Every session counts.",
-    tip: "Every athlete starts from somewhere. The first few weeks of any training block aren't about fitness gains — they're about showing up. Consistency is the most important skill you can build right now. Keep it easy, keep it fun, and keep coming back. The body adapts quietly in the background even when it doesn't feel like much is happening.",
+    name: "Phase 1", phase: "Building", phaseColor: "#185FA5", phaseBg: "#E6F1FB", accentColor: "#378ADD",
+    focus: "Introduce light dumbbells for pressing. Extend jog intervals. Mix in swimming as an active recovery option (bike or brisk walk on no-pool days).",
+    tip: "This plan picks up at the Building stage — the base is already there, and that matters. The body keeps adapting, even when it's hard to see. This phase the cardio gets a little longer, and the jog intervals get a little harder. The goal isn't to push to the limit — it's to do slightly more than last week, recover well, and repeat. That cycle, done consistently, is how all athletes improve.",
+    winter: "Swims at the pool; no pool access that day → bike, treadmill walk or indoor games. Bike sessions can be done on a stationary bike or trainer. On icy or dark days, walks and run/walk sessions can move to a treadmill or indoor track.",
     raceWeek: null,
-    strength: { sessions: "2× per week (Mon + Thu) — bodyweight only", flavor: "Focus entirely on form and controlled movement", items: ["Bodyweight squat — 2 sets × 10 reps (slow, 3 sec down)","Reverse lunge — 2 sets × 8 each leg","Incline push-up on a sturdy table — 2 sets × 8","Band pull-apart — 2 sets × 12","Band seated row (anchored) — 2 sets × 10","Dead bug hold — 2 sets × 20 sec each side","Glute bridge — 2 sets × 12"] },
-    cardio: { sessions: "Structured cardio 2× (Tue + Fri) + light daily movement every day", flavor: "Run/walk intervals and easy bike rides", items: ["Structured session: Walk 5 min → Jog 1 min — repeat 4× → Walk 5 min cool-down","OR: Easy bike ride 20–25 min at a chatty, comfortable pace","Goal: ~1–1.5 km total jogging per session","Effort rule: you should be able to hold a full conversation while jogging"] },
-    dailyCardio: [{day:"Monday",note:"5 min walk warm-up before strength session"},{day:"Tuesday",note:"Structured cardio — run/walk intervals (20–25 min)"},{day:"Wednesday",note:"15–20 min easy walk or gentle bike ride"},{day:"Thursday",note:"5 min walk warm-up before strength session"},{day:"Friday",note:"Structured cardio — easy bike or intervals (20–25 min)"},{day:"Saturday",note:"20–30 min easy walk, bike, or active outdoor play"},{day:"Sunday",note:"Rest day — 20 min gentle walk only. Nothing else."}],
-    prehab: { ankle:["Ankle circles — 10 each direction × 2","Bilateral calf raise — 2 × 15","Single-leg balance hold — 20 sec each side"], hip:["Hip 90/90 stretch — 60 sec each side","Lying hip flexor stretch — 45 sec each leg","Clamshells bodyweight — 2 × 12 each"], shoulder:["Arm circles forward & backward — 10 each","Band pull-apart — 2 × 12","Doorway chest stretch — 30 sec × 2"], stretch:["Standing quad stretch — 30 sec each leg","Seated hamstring reach — 30 sec each leg","Child's pose — 45 sec","Chest & shoulder open — 30 sec"] },
-    outdoor: ["Backyard games 45 min","Bike to a friend's house","Nature walk or trail explore","Playground & climbing structures","Swimming or water play","Active games with friends"],
-    week: [
-      {day:"Mon",emoji:"💪",main:"Strength + Prehab",cardio:"5 min warm-up walk",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
-      {day:"Tue",emoji:"🏃",main:"Run/Walk Intervals",cardio:"20–25 min structured",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
-      {day:"Wed",emoji:"🚶",main:"Easy movement",cardio:"15–20 min walk/bike",badge:"Light",bc:"#854F0B",bb:"#FAEEDA",type:"light"},
-      {day:"Thu",emoji:"💪",main:"Strength + Prehab",cardio:"5 min warm-up walk",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
-      {day:"Fri",emoji:"🚴",main:"Bike or Run/Walk",cardio:"20–25 min structured",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
-      {day:"Sat",emoji:"🌳",main:"Outdoor activity",cardio:"20–30 min active play",badge:"Active",bc:"#854F0B",bb:"#FAEEDA",type:"active"},
-      {day:"Sun",emoji:"😴",main:"Rest day",cardio:"20 min gentle walk",badge:"Rest",bc:"#5F5E5A",bb:"#F1EFE8",type:"rest",rest:true}
-    ]
-  },
-  {
-    name: "July", days: 31, phase: "Building", phaseColor: "#185FA5", phaseBg: "#E6F1FB", accentColor: "#378ADD",
-    focus: "Introduce light dumbbells for pressing. Extend jog intervals. Mix in swimming as an active recovery option.",
-    tip: "A few weeks in now — that matters. The body has started adapting, even if it's hard to see yet. This month the cardio gets a little longer, and the jog intervals get a little harder. The goal isn't to push to the limit — it's to do slightly more than last week, recover well, and repeat. That cycle, done consistently, is how all athletes improve.",
-    raceWeek: null,
-    strength: { sessions: "2× per week (Mon + Thu) — introduce light DBs", flavor: "Add shoulder press, increase reps slightly", items: ["Bodyweight squat — 3 sets × 12","Forward lunge — 3 sets × 10 each leg","Incline push-up on lower surface — 3 sets × 10","DB shoulder press (3–5 lb) — 2 sets × 10","Band lat pull-down — 3 sets × 12","Band bicep curl — 2 sets × 12","Plank hold — 2 sets × 25 sec","Glute bridge + 3 sec hold at top — 3 sets × 10"] },
-    cardio: { sessions: "Structured cardio 2–3× per week + daily light movement", flavor: "Longer jog blocks, introduce first speed intervals", items: ["Run/walk: Walk 4 min → Jog 2 min — repeat 5× (30 min total)","Interval day: 30 sec fast run / 90 sec walk × 8 rounds","Bike 25–35 min, moderate effort with 2–3 short surges","Swimming counts — 20 min active = full cardio session","Goal: ~2 km total jogging per run session"] },
-    dailyCardio: [{day:"Monday",note:"5–8 min walk warm-up before strength session"},{day:"Tuesday",note:"Structured run/walk intervals — 28–30 min"},{day:"Wednesday",note:"20 min easy bike or swim — very light effort"},{day:"Thursday",note:"5–8 min walk warm-up before strength session"},{day:"Friday",note:"Structured cardio — intervals or bike — 25–30 min"},{day:"Saturday",note:"Longer bike or swim — 25–35 min easy to moderate"},{day:"Sunday",note:"Rest day — 20 min easy walk. Legs moving, nothing more."}],
+    strength: { sessions: "2× per week (Mon + Thu) — introduce light DBs", flavor: "Add shoulder press, increase reps slightly", items: ["Bodyweight squat — 3 sets × 12","Forward lunge — 3 sets × 10 each leg","Incline push-up on lower surface — 3 sets × 10","DB shoulder press (5–10 lb) — 2 sets × 10","Band lat pull-down — 3 sets × 12","Band bicep curl — 2 sets × 12","Plank hold — 2 sets × 25 sec","Glute bridge + 3 sec hold at top — 3 sets × 10","Dumbbells: move up within 5–10 lb when all reps feel easy"] },
+    cardio: { sessions: "Structured cardio 2–3× per week + daily light movement", flavor: "Longer jog blocks, introduce first speed intervals", items: ["Run/walk: Walk 4 min → Jog 2 min — repeat 5× (30 min total)","Interval day: 30 sec fast run / 90 sec walk × 8 rounds","Bike 25–35 min, moderate effort with 2–3 short surges","Swimming counts — 20 min active = full cardio session (no pool that day? same time on the bike or a brisk walk)","Goal: ~10 min of easy jogging per run session"] },
+    dailyCardio: [{day:"Monday",note:"5–8 min walk warm-up before strength session"},{day:"Tuesday",note:"Structured run/walk intervals — 28–30 min"},{day:"Wednesday",note:"20 min easy bike or swim — very light effort (no pool that day? same time on the bike or a brisk walk)"},{day:"Thursday",note:"5–8 min walk warm-up before strength session"},{day:"Friday",note:"Structured cardio — intervals or bike — 25–30 min"},{day:"Saturday",note:"Longer bike or swim — 25–35 min easy to moderate (no pool that day? same time on the bike or a brisk walk)"},{day:"Sunday",note:"Rest day — 20 min easy walk. Legs moving, nothing more."}],
     prehab: { ankle:["Single-leg calf raise — 2 × 12 each side","Ankle alphabet trace — 1 set each foot","Slow step-down control — 2 × 10 each leg"], hip:["Standing hip flexor lunge stretch — 45 sec each","Lateral band walk — 2 × 15 steps each way","Fire hydrant — 2 × 12 each side"], shoulder:["Band external rotation — 2 × 12 each side","W-T-Y raises (no weight) — 2 × 8 each position","Cross-body shoulder stretch — 30 sec each side"], stretch:["Modified pigeon pose — 45 sec each side","Lying hamstring stretch — 30 sec each leg","Thoracic rotation seated — 10 each side","Hip flexor couch stretch — 40 sec each leg"] },
-    outdoor: ["Swim at pool or lake","Hike a new trail","Backyard sprinkler games","Bike to a park","Outdoor pick-up sport","Scavenger hunt outside"],
+    outdoor: ["Swim at the pool (no pool access? bike or walk)","Hike a new trail","Snow play or sledding (if there's snow)","Bike to a park (dry days)","Pick-up sport, indoors or out","Scavenger hunt outside"],
     week: [
-      {day:"Mon",emoji:"💪",main:"Strength + Prehab",cardio:"8 min warm-up walk",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
+      {day:"Mon",emoji:"💪",main:"Strength + Prehab",cardio:"5–8 min warm-up walk",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
       {day:"Tue",emoji:"🏃",main:"Run/Walk Intervals",cardio:"28–30 min structured",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
-      {day:"Wed",emoji:"🏊",main:"Easy swim or bike",cardio:"20 min light effort",badge:"Light",bc:"#854F0B",bb:"#FAEEDA",type:"light"},
-      {day:"Thu",emoji:"💪",main:"Strength + Prehab",cardio:"8 min warm-up walk",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
+      {day:"Wed",emoji:"🏊",main:"Easy swim or bike",cardio:"20 min light · no pool? bike or walk",badge:"Light",bc:"#854F0B",bb:"#FAEEDA",type:"light"},
+      {day:"Thu",emoji:"💪",main:"Strength + Prehab",cardio:"5–8 min warm-up walk",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
       {day:"Fri",emoji:"🏃",main:"Intervals or bike",cardio:"25–30 min structured",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
-      {day:"Sat",emoji:"🚴",main:"Longer bike or swim",cardio:"25–35 min easy-mod",badge:"Active",bc:"#854F0B",bb:"#FAEEDA",type:"active"},
+      {day:"Sat",emoji:"🚴",main:"Longer bike or swim",cardio:"25–35 min easy-mod · no pool? bike or walk",badge:"Active",bc:"#854F0B",bb:"#FAEEDA",type:"active"},
       {day:"Sun",emoji:"😴",main:"Rest day",cardio:"20 min easy walk",badge:"Rest",bc:"#5F5E5A",bb:"#F1EFE8",type:"rest",rest:true}
     ]
   },
   {
-    name: "August", days: 31, phase: "Development", phaseColor: "#5e3fb3", phaseBg: "#f0ecfc", accentColor: "#7F77DD",
+    name: "Phase 2", phase: "Development", phaseColor: "#5e3fb3", phaseBg: "#f0ecfc", accentColor: "#7F77DD",
     focus: "Continuous running blocks begin. Move to 3 strength days. Goblet squats, step-ups, and DB deadlifts enter the mix.",
-    tip: "This is the month where real fitness starts to show. Continuous running — no walk breaks — is a big step both mentally and physically. Don't judge the pace, just judge the effort. Running slow and steady for 10 minutes is exactly the right work. Staying comfortable now builds the aerobic engine that makes everything else easier — sports, fitness, energy in daily life.",
+    tip: "This is the phase where real fitness starts to show. Continuous running — no walk breaks — is a big step both mentally and physically. Don't judge the pace, just judge the effort. Running slow and steady for 10 minutes is exactly the right work. Staying comfortable now builds the aerobic engine that makes everything else easier — sports, fitness, energy in daily life.",
+    winter: "Bike sessions can be done on a stationary bike or trainer. If roads or paths are icy, move the run to a treadmill or indoor track rather than skipping it.",
     raceWeek: null,
-    strength: { sessions: "3× per week (Mon + Wed + Fri)", flavor: "Goblet squat, DB Romanian DL, added core variety", items: ["DB goblet squat (5 lb) — 3 sets × 10","Step-ups on a sturdy box — 3 sets × 10 each leg","Floor push-up (or low incline if needed) — 3 sets × 8–10","DB bench press (3–5 lb) — 3 sets × 10","DB Romanian deadlift (5–8 lb) — 3 sets × 10","Band lat pull-down — 3 sets × 12","Side plank hold — 2 sets × 20 sec each side","Superman hold — 2 sets × 10 reps (3 sec hold each)"] },
-    cardio: { sessions: "Structured cardio 3× (Tue + Thu + Sat) + daily light movement", flavor: "Continuous 10–18 min runs, tempo effort introduced", items: ["Long run: Jog 10–12 min continuous → walk 3 min → jog 5 min","Interval day: 1 min fast / 1 min easy jog × 8–10 rounds","Bike: 35–45 min with 3–4 stronger effort surges","Tempo intro: 8 min easy → 5 min comfortably hard → 5 min easy","Goal: 3–4 km total running on long run days"] },
-    dailyCardio: [{day:"Monday",note:"Strength day — 8 min brisk walk or light jog warm-up"},{day:"Tuesday",note:"Structured run — continuous jog session (25–30 min)"},{day:"Wednesday",note:"Strength day — 8 min brisk walk warm-up"},{day:"Thursday",note:"Structured cardio — intervals or bike (30–40 min)"},{day:"Friday",note:"Strength day — 8 min easy jog or walk warm-up"},{day:"Saturday",note:"Structured long run or bike — 35–45 min"},{day:"Sunday",note:"Rest day — 20 min steady walk. Let the body rebuild."}],
+    strength: { sessions: "3× per week (Mon + Wed + Fri)", flavor: "Goblet squat, DB Romanian DL, added core variety", items: ["DB goblet squat (5–10 lb) — 3 sets × 10","Step-ups on a sturdy box — 3 sets × 10 each leg","Floor push-up (or low incline if needed) — 3 sets × 8–10","DB bench press (5–10 lb) — 3 sets × 10","DB Romanian deadlift (5–10 lb) — 3 sets × 10","Band lat pull-down — 3 sets × 12","Side plank hold — 2 sets × 20 sec each side","Superman hold — 2 sets × 10 reps (3 sec hold each)"] },
+    cardio: { sessions: "Structured cardio 3× (Tue + Thu + Sat) + daily light movement", flavor: "Continuous 10–15 min runs, tempo effort introduced", items: ["Long run: Jog 10–12 min continuous → walk 3 min → jog 5 min (about 20 min)","Interval day: 1 min fast / 1 min easy jog × 8–10 rounds","Bike: 35–45 min with 3–4 stronger effort surges","Tempo intro: 8 min easy → 5 min comfortably hard → 5 min easy","Goal: long run 15–17 min of easy jogging"] },
+    dailyCardio: [{day:"Monday",note:"Strength day — 8 min brisk walk or light jog warm-up"},{day:"Tuesday",note:"Structured run — 10–15 min continuous jog, plus 5 min walk warm-up and cool-down (20–25 min)"},{day:"Wednesday",note:"Strength day — 8 min brisk walk warm-up"},{day:"Thursday",note:"Structured cardio — intervals or tempo (25–30 min incl. warm-up and cool-down)"},{day:"Friday",note:"Strength day — 8 min easy jog or walk warm-up"},{day:"Saturday",note:"His choice — any cardio he likes (run, bike, swim, sledding, etc.), ~25–35 min. No pool that day? Pick another."},{day:"Sunday",note:"Rest day — 20 min steady walk. Let the body rebuild."}],
     prehab: { ankle:["Banded ankle dorsiflexion mobilization — 2 × 15 each","Small controlled single-leg hops — 3 × 8 each","Heel-to-toe balance walk — 2 room lengths"], hip:["90/90 hip lift + reach — 2 × 8 each side","Side-lying clamshell — 3 × 15","Deep squat hold — 2 × 30 sec"], shoulder:["Band face pull — 3 × 15","Prone Y raise (no weight) — 2 × 10","Sleeper stretch — 30 sec each side"], stretch:["World's greatest stretch — 5 reps each side","Lying glute stretch — 45 sec each","Doorway pec stretch — 30 sec × 2","Cat-cow with slow breath — 10 reps"] },
-    outdoor: ["Camping or overnight trip","Creek or river exploration","Backyard obstacle course","Longer bike trail ride","Yard games: cornhole, frisbee, bocce","Evening neighborhood jog with a parent"],
+    outdoor: ["Winter day hike (dress in layers)","Ice skating or sledding","Backyard obstacle course","Longer bike trail ride (dry days)","Yard games: frisbee, catch, tag","Daylight neighborhood jog with a parent"],
     week: [
       {day:"Mon",emoji:"💪",main:"Strength + Prehab",cardio:"8 min walk warm-up",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
-      {day:"Tue",emoji:"🏃",main:"Continuous run",cardio:"25–30 min structured",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
+      {day:"Tue",emoji:"🏃",main:"Continuous run",cardio:"20–25 min incl. warm-up",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
       {day:"Wed",emoji:"💪",main:"Strength + Prehab",cardio:"8 min walk warm-up",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
-      {day:"Thu",emoji:"🏃",main:"Intervals or tempo",cardio:"30–40 min structured",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
+      {day:"Thu",emoji:"🏃",main:"Intervals or tempo",cardio:"25–30 min structured",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
       {day:"Fri",emoji:"💪",main:"Strength + Prehab",cardio:"8 min easy jog/walk",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
-      {day:"Sat",emoji:"🚴",main:"Long run or bike",cardio:"35–45 min structured",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
+      {day:"Sat",emoji:"🎯",main:"Cardio of his choice",cardio:"25–35 min · run, bike, sled, or swim if the pool's open",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
       {day:"Sun",emoji:"😴",main:"Rest day",cardio:"20 min steady walk",badge:"Rest",bc:"#5F5E5A",bb:"#F1EFE8",type:"rest",rest:true}
     ]
   },
   {
-    name: "September", days: 30, phase: "Progression", phaseColor: "#993c1d", phaseBg: "#fceee9", accentColor: "#D85A30",
-    focus: "Peak training volume. 20–28 min continuous runs. Race-pace work. Two build weeks, one lighter recovery week.",
-    tip: "September is where months of work start clicking together. The body is genuinely fitter than it was in June — the athlete just has to trust it and show up. This month introduces running at something close to race effort. It should feel challenging but not crushing. Comfortable-hard is exactly where real fitness gains live. And remember — this isn't just about one race. Every hard effort in September is building a foundation that will carry through sports, fitness, and life for years.",
-    raceWeek: {
-      title: "🏁 If doing a race this month — race week schedule",
-      note: "Keep the normal training week but ease up on the two runs before race day. The goal is arriving to the start line feeling fresh and ready, not tired from training.",
-      days: [{day:"Mon",note:"Normal strength session — keep it routine"},{day:"Tue",note:"Easy jog 15 min — relaxed, no pushing"},{day:"Wed",note:"Normal strength session"},{day:"Thu",note:"Easy jog 10–12 min — just to stay loose"},{day:"Fri",note:"Light walk 20 min + prehab only. Rest the legs."},{day:"Sat",note:"Race day — walk 5 min → jog easy first 2K → settle in → finish strong 🏅"},{day:"Sun",note:"Easy 20 min walk recovery. Celebrate the finish."}]
-    },
-    strength: { sessions: "3× per week (Mon + Wed + Fri) — circuit format", flavor: "Jump squats, single-leg focus, push-pull superset", items: ["Jump squat (land softly, 3 sec hold at bottom) — 3 sets × 8","Single-leg Romanian DL (bodyweight) — 3 sets × 8 each","Floor push-up — 3 sets × 10–15","DB press + DB row superset (5–8 lb) — 3 sets × 10 each","Band face pull — 3 sets × 15","Reverse lunge + knee drive at top — 3 sets × 10 each","Plank shoulder taps — 3 sets × 12 total","Mountain climbers — 3 sets × 20 total"] },
-    cardio: { sessions: "Structured cardio 3–4× per week + daily light movement", flavor: "20–28 min continuous, tempo runs, race-pace intervals", items: ["Long run: 22–28 min continuous at easy conversational pace","Tempo: 8 min easy → 10 min comfortably hard → 5 min easy","Race-pace intervals: 3 min at goal 10K effort / 2 min walk × 5","Bike or swim cross-training: 40–50 min steady","Goal: 5–6 km on long run days","Week 3: lighter recovery week — drop volume 20%, keep effort level"] },
-    dailyCardio: [{day:"Monday",note:"Strength day — 8–10 min easy jog warm-up"},{day:"Tuesday",note:"Structured run — long easy or tempo (30–35 min)"},{day:"Wednesday",note:"Strength day — 10 min easy jog warm-up"},{day:"Thursday",note:"Structured cardio — race intervals or bike (35–45 min)"},{day:"Friday",note:"Strength day — 10 min easy jog warm-up"},{day:"Saturday",note:"Longest run of the plan — 25–35 min continuous easy"},{day:"Sunday",note:"Rest day — 20 min walk. Easy. Let the week absorb."}],
+    name: "Phase 3", phase: "Progression", phaseColor: "#993c1d", phaseBg: "#fceee9", accentColor: "#D85A30",
+    focus: "Peak training volume. 20–28 min continuous runs. Comfortably-hard interval work. Weeks 1–2 build, week 3 is a lighter recovery week, week 4 builds again.",
+    tip: "Phase 3 is where weeks of work start clicking together. The body is genuinely fitter than it was at the start of the plan — the athlete just has to trust it and show up. This phase introduces running at a comfortably-hard effort. It should feel challenging but not crushing. Comfortable-hard is exactly where real fitness gains live. And remember — this isn't about any single run or any single day. Every hard effort in this phase is building a foundation that will carry through sports, fitness, and life for years.",
+    winter: "Cross-training swims at the pool; no pool access that day → bike, treadmill walk or indoor games. Bike sessions work on a stationary bike. Long runs can move to a treadmill or indoor track on icy days — keep the same easy effort.",
+    raceWeek: null,
+    strength: { sessions: "3× per week (Mon + Wed + Fri) — circuit format", flavor: "Jump squats, single-leg focus, push-pull superset", items: ["Jump squat (land softly, 3 sec hold at bottom) — 3 sets × 8","Single-leg Romanian DL (bodyweight) — 3 sets × 8 each","Floor push-up — 3 sets × 10–15","DB press + DB row superset (5–10 lb) — 3 sets × 10 each","Band face pull — 3 sets × 15","Reverse lunge + knee drive at top — 3 sets × 10 each","Plank shoulder taps — 3 sets × 12 total","Mountain climbers — 3 sets × 20 total"] },
+    cardio: { sessions: "Structured cardio 3× (Tue + Thu + Sat) + daily light movement", flavor: "20–28 min continuous, tempo runs, hard intervals", items: ["Long run: 22–28 min continuous at easy conversational pace","Tempo: 8 min easy → 10 min comfortably hard → 5 min easy","Hard intervals: 3 min comfortably hard / 2 min walk × 5","Bike or swim cross-training: 35–45 min steady (no pool that day? same time on the bike or a brisk walk)","Goal: long run 22–28 min at an easy pace","Weeks 1–2 build · Week 3: lighter recovery week — drop volume 20%, keep effort level · Week 4: build again"] },
+    dailyCardio: [{day:"Monday",note:"Strength day — 8–10 min easy jog warm-up"},{day:"Tuesday",note:"Structured run — easy run or tempo (20–25 min)"},{day:"Wednesday",note:"Strength day — 10 min easy jog warm-up"},{day:"Thursday",note:"Structured cardio — tempo, intervals or bike (35–45 min)"},{day:"Friday",note:"Strength day — 10 min easy jog warm-up"},{day:"Saturday",note:"Long run — longest run so far, 22–28 min continuous easy"},{day:"Sunday",note:"Rest day — 20 min walk. Easy. Let the week absorb."}],
     prehab: { ankle:["Single-leg calf raise + slow eccentric lower — 3 × 15 each","Lateral band shuffle — 2 × 20 steps each way","Hop and stick landing — 3 × 5 each leg"], hip:["Walking hip circles — 10 each leg","Active hip flexor stretch with reach — 45 sec each","Glute bridge march — 3 × 10 each leg"], shoulder:["Band pull-apart — 3 × 15","W-T-Y raises (light or no weight) — 3 × 8 each","Cross-body + overhead combo stretch — 30 sec each"], stretch:["Cat-cow + thread-the-needle — 10 each","Runner's lunge with rotation — 45 sec each side","Standing IT band stretch — 30 sec each","Slow neck rolls — 5 each direction"] },
-    outdoor: ["Local fun run or park run event","Weekend hike on a new trail","State park or nature preserve","Longer family bike ride","Active family challenge day","Run the race route if accessible"],
+    outdoor: ["Weekend jog on a park trail","Weekend hike on a new trail","State park or nature preserve","Longer family bike ride (weather permitting)","Active family challenge day","Explore a new running loop"],
     week: [
       {day:"Mon",emoji:"💪",main:"Strength + Prehab",cardio:"8–10 min jog warm-up",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
-      {day:"Tue",emoji:"🏃",main:"Long easy run",cardio:"30–35 min continuous",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
+      {day:"Tue",emoji:"🏃",main:"Easy run or tempo",cardio:"20–25 min",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
       {day:"Wed",emoji:"💪",main:"Strength + Prehab",cardio:"10 min easy jog warm-up",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
-      {day:"Thu",emoji:"🏃",main:"Tempo or race intervals",cardio:"30–40 min structured",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
+      {day:"Thu",emoji:"🏃",main:"Tempo, intervals or bike",cardio:"35–45 min structured",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
       {day:"Fri",emoji:"💪",main:"Strength + Prehab",cardio:"10 min easy jog warm-up",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
-      {day:"Sat",emoji:"🏃",main:"Longest run of plan",cardio:"25–35 min easy",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
+      {day:"Sat",emoji:"🏃",main:"Long run (longest so far)",cardio:"22–28 min easy",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
       {day:"Sun",emoji:"😴",main:"Rest day",cardio:"20 min easy walk",badge:"Rest",bc:"#5F5E5A",bb:"#F1EFE8",type:"rest",rest:true}
     ]
   },
   {
-    name: "October", days: 31, phase: "Ongoing Fitness", phaseColor: "#0F6E56", phaseBg: "#E1F5EE", accentColor: "#1D9E75",
-    focus: "Full training continues — no taper. This is the new normal. Aim for one 10K event per month as a personal milestone going forward.",
-    tip: "October isn't the end — it's the beginning of the rest of the journey. The fitness built over the last five months is a foundation, not a destination. Keep the same training rhythm going: strength 3 days, cardio daily, rest day walk Sunday. The monthly 10K is a personal benchmark to look forward to — not a competition to win, just a goal to celebrate. Fit and active is a lifestyle, and this month it becomes a permanent one.",
-    raceWeek: {
-      title: "🏁 If doing a race this month — race week schedule",
-      note: "No dramatic taper needed — just ease the two runs right before race day. Keep strength as normal. The body is fit, trained, and ready.",
-      days: [{day:"Mon",note:"Normal strength session — routine as always"},{day:"Tue",note:"Easy jog 15 min — relaxed, just keeping legs moving"},{day:"Wed",note:"Normal strength session"},{day:"Thu",note:"Easy jog 10 min — loose and comfortable only"},{day:"Fri",note:"20 min walk + prehab only. Save the legs."},{day:"Sat",note:"Race day 🏅 — walk 5 min → jog easy 2K → find your pace → finish"},{day:"Sun",note:"20 min easy recovery walk. Then plan the next one."}]
-    },
-    strength: { sessions: "3× per week (Mon + Wed + Fri) — maintain and grow", flavor: "Full-body, all movements familiar, continue to progress", items: ["DB goblet squat (5–8 lb) — 3 sets × 12","Reverse lunge — 3 sets × 12 each leg","Floor push-up — 3 sets × 12–15","DB shoulder press (5–8 lb) — 3 sets × 10","Band row — 3 sets × 12","DB Romanian deadlift (5–8 lb) — 3 sets × 12","Plank hold — 3 sets × 35 sec","Single-leg calf raise — 3 sets × 15 each"] },
-    cardio: { sessions: "Structured cardio 3× per week + daily light movement — same rhythm as September", flavor: "Maintain 25–30 min run capacity. Monthly 10K goal.", items: ["Long run: 25–30 min continuous at easy to moderate pace","Tempo: 8 min easy → 10 min comfortably hard → 5 min easy","Bike or swim cross-training: 40–50 min steady","Monthly 10K: run/walk as needed — finish is the goal every time","Goal distance: 6–7 km on regular long run days","Over time: push the long run to 35–40 min as fitness grows"] },
-    dailyCardio: [{day:"Monday",note:"Strength day — 10 min easy jog warm-up"},{day:"Tuesday",note:"Structured run — 25–30 min continuous easy to moderate"},{day:"Wednesday",note:"Strength day — 10 min easy jog warm-up"},{day:"Thursday",note:"Structured cardio — tempo or bike (35–45 min)"},{day:"Friday",note:"Strength day — 10 min easy jog warm-up"},{day:"Saturday",note:"Long run or monthly 10K event — go enjoy it"},{day:"Sunday",note:"Rest day — 20 min walk. Always. Every week."}],
+    name: "Phase 4", phase: "Ongoing Fitness", phaseColor: "#0F6E56", phaseBg: "#E1F5EE", accentColor: "#1D9E75", final: true,
+    focus: "Full training continues — no taper. This is the new normal. Keep the weekly rhythm going as a habit for life.",
+    tip: "Phase 4 isn't the end — it's the beginning of the rest of the journey. The fitness built over the last three phases is a foundation, not a destination. Keep the same training rhythm going: strength 3 days, cardio daily, rest day walk Sunday. How the long run feels from month to month is the personal benchmark — not a competition to win, just progress to celebrate. Fit and active is a lifestyle, and this phase it becomes a permanent one.",
+    winter: "Late winter: swims at the pool and bike sessions on a stationary bike still count; no pool access that day → bike, treadmill walk or indoor games. Move runs indoors only when it's icy — otherwise layer up and get outside.",
+    raceWeek: null,
+    strength: { sessions: "3× per week (Mon + Wed + Fri) — maintain and grow", flavor: "Full-body, all movements familiar, continue to progress", items: ["DB goblet squat (5–10 lb) — 3 sets × 12","Reverse lunge — 3 sets × 12 each leg","Floor push-up — 3 sets × 12–15","DB shoulder press (5–10 lb) — 3 sets × 10","Band row — 3 sets × 12","DB Romanian deadlift (5–10 lb) — 3 sets × 12","Plank hold — 3 sets × 35 sec","Single-leg calf raise — 3 sets × 15 each"] },
+    cardio: { sessions: "Structured cardio 3× per week + daily light movement — same rhythm as Phase 3", flavor: "Maintain 25–30 min run capacity.", items: ["Long run: 25–30 min continuous at easy to moderate pace","Tempo: 8 min easy → 10 min comfortably hard → 5 min easy","Bike or swim cross-training: 35–45 min steady (no pool that day? same time on the bike or a brisk walk)","Goal: long run 25–30 min at an easy pace","Over time: push the long run to 35–40 min as fitness grows"] },
+    dailyCardio: [{day:"Monday",note:"Strength day — 10 min easy jog warm-up"},{day:"Tuesday",note:"Structured run — 20 min continuous easy to moderate"},{day:"Wednesday",note:"Strength day — 10 min easy jog warm-up"},{day:"Thursday",note:"Structured cardio — tempo or bike (35–45 min)"},{day:"Friday",note:"Strength day — 10 min easy jog warm-up"},{day:"Saturday",note:"Long run — 25–30 min easy, go enjoy it"},{day:"Sunday",note:"Rest day — 20 min walk. Always. Every week."}],
     prehab: { ankle:["Single-leg calf raise + eccentric — 3 × 15 each","Lateral band shuffle — 2 × 20 steps each way","Ankle hop and stick — 3 × 6 each leg"], hip:["90/90 hip mobilization — 60 sec each side","Active hip flexor stretch + reach — 45 sec each","Glute bridge march — 3 × 12 each leg"], shoulder:["Band face pull — 3 × 15","W-T-Y raises (light DB optional) — 3 × 8","Overhead + cross-body stretch combo — 30 sec each"], stretch:["World's greatest stretch — 5 each side","Runner's lunge with rotation — 45 sec each side","IT band stretch + pigeon — 45 sec each","Full cat-cow + thread-the-needle — 10 each"] },
-    outdoor: ["Monthly 10K run event or park run","Autumn trail hike","Bike a new route","Active family weekend challenge","Plan next month's 10K","Celebrate every finish line 🏅"],
+    outdoor: ["Weekend jog on a park trail","Early-spring trail hike","Bike a new route","Active family weekend challenge","Try a new running loop","Celebrate every finished week 🏅"],
     week: [
       {day:"Mon",emoji:"💪",main:"Strength + Prehab",cardio:"10 min easy jog warm-up",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
-      {day:"Tue",emoji:"🏃",main:"Continuous run",cardio:"25–30 min easy-mod",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
+      {day:"Tue",emoji:"🏃",main:"Continuous run",cardio:"20 min easy-mod",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
       {day:"Wed",emoji:"💪",main:"Strength + Prehab",cardio:"10 min easy jog warm-up",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
       {day:"Thu",emoji:"🏃",main:"Tempo or bike",cardio:"35–45 min structured",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
       {day:"Fri",emoji:"💪",main:"Strength + Prehab",cardio:"10 min easy jog warm-up",badge:"Strength",bc:"#185FA5",bb:"#E6F1FB",type:"strength"},
-      {day:"Sat",emoji:"🏅",main:"Long run or 10K event",cardio:"30 min+ or race distance",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
+      {day:"Sat",emoji:"🏃",main:"Long run",cardio:"25–30 min easy",badge:"Cardio",bc:"#3B6D11",bb:"#EAF3DE",type:"cardio"},
       {day:"Sun",emoji:"😴",main:"Rest day",cardio:"20 min walk — always",badge:"Rest",bc:"#5F5E5A",bb:"#F1EFE8",type:"rest",rest:true}
     ]
   }
 ];
 
-const WEEK_LABELS = ['Week 1','Week 2','Week 3','Week 4','Week 5'];
-const N_WEEKS = 5;
-let currentView = 'month'; // 'month' | 'tracker'
-let currentMonth = 0;
+// Derive each phase's real dates from PLAN_START.
+PHASES.forEach((p, i) => {
+  p.start = addDays(PLAN_START, i * DAYS_PER_PHASE);
+  p.end = addDays(p.start, DAYS_PER_PHASE - 1);
+  p.dates = [];
+  for (let d = 0; d < DAYS_PER_PHASE; d++) p.dates.push(addDays(p.start, d));
+});
+const PLAN_END = PHASES[PHASES.length - 1].end;
+const TOTAL_DAYS = PHASES.length * DAYS_PER_PHASE;
 
-// ── RENDER TOP TABS ───────────────────────────────────────────────────────────
-function renderTabs() {
+const TODAY = localTodayIso();
+function phaseIndexFor(iso) {
+  if (iso < PHASES[0].start) return 0;
+  for (let i = 0; i < PHASES.length; i++) if (iso <= PHASES[i].end) return i;
+  return PHASES.length - 1;
+}
+const TODAY_PHASE = (TODAY >= PHASES[0].start && TODAY <= PLAN_END) ? phaseIndexFor(TODAY) : -1;
+
+let currentView = 'phase'; // 'phase' | 'tracker'
+let currentPhase = phaseIndexFor(TODAY);
+const expandedPhases = new Set([currentPhase]);
+
+// ── STATIC TEXT FROM DATA ─────────────────────────────────────────────────────
+document.getElementById('stat-phases').textContent = PHASES.length;
+document.getElementById('stat-weeks').textContent = PHASES.length * WEEKS_PER_PHASE;
+document.getElementById('hero-blurb').textContent =
+  `Bodyweight, bands & light dumbbells · Daily movement · Run/walk building to continuous running · ${fmtRangeLong(PHASES[0].start, PLAN_END)}, then keep going`;
+
+// ── TABS (built once, then updated) ───────────────────────────────────────────
+const tabEls = [];
+function buildTabs() {
   const wrap = document.getElementById('top-tabs');
   wrap.innerHTML = '';
-
-  // row 1: month tabs
-  const monthRow = document.createElement('div');
-  monthRow.className = 'month-tabs-row';
-  MONTHS.forEach((m, i) => {
-    const div = document.createElement('div');
-    div.className = 'tl-month' + (currentView === 'month' && currentMonth === i ? ' active' : '');
-    div.innerHTML = `<span class="tl-name">${m.name}</span><span class="tl-phase">${m.phase}</span><div class="tl-dot"></div>`;
-    div.onclick = () => { currentView = 'month'; currentMonth = i; render(); window.scrollTo({top:0,behavior:'smooth'}); };
-    monthRow.appendChild(div);
+  const row = document.createElement('div');
+  row.className = 'phase-tabs-row';
+  row.setAttribute('role', 'none');
+  PHASES.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tl-month';
+    b.id = `tab-phase-${i}`;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', 'main-content');
+    const now = i === TODAY_PHASE ? `<span class="tl-now">Now</span>` : '';
+    b.innerHTML = `<span class="tl-name">${p.name}${now}</span><span class="tl-phase">${p.phase}</span><span class="tl-date">${fmtRangeShort(p.start, p.end)}</span>`;
+    b.addEventListener('click', () => { selectTab({ view: 'phase', phase: i }); });
+    row.appendChild(b);
+    tabEls.push({ el: b, view: 'phase', phase: i });
   });
-  wrap.appendChild(monthRow);
+  wrap.appendChild(row);
 
-  // row 2: tracker tab spanning full width
-  const tDiv = document.createElement('div');
-  tDiv.className = 'tracker-tab' + (currentView === 'tracker' ? ' active' : '');
-  tDiv.innerHTML = `<span class="tl-name">📋 Progress Tracker</span><span class="tl-phase">— tap to log completed days</span>`;
-  tDiv.onclick = () => { currentView = 'tracker'; render(); window.scrollTo({top:0,behavior:'smooth'}); };
-  wrap.appendChild(tDiv);
+  const t = document.createElement('button');
+  t.type = 'button';
+  t.className = 'tracker-tab';
+  t.id = 'tab-tracker';
+  t.setAttribute('role', 'tab');
+  t.setAttribute('aria-controls', 'main-content');
+  t.innerHTML = `<span class="tl-name">📋 Progress Tracker</span><span class="tl-phase">— tap to log completed days</span>`;
+  t.addEventListener('click', () => { selectTab({ view: 'tracker' }); });
+  wrap.appendChild(t);
+  tabEls.push({ el: t, view: 'tracker' });
+
+  wrap.addEventListener('keydown', e => {
+    const idx = tabEls.findIndex(x => x.el === document.activeElement);
+    if (idx < 0) return;
+    let next = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % tabEls.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + tabEls.length) % tabEls.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabEls.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    const tgt = tabEls[next];
+    selectTab(tgt.view === 'tracker' ? { view: 'tracker' } : { view: 'phase', phase: tgt.phase }, { keepFocus: true });
+    tgt.el.focus();
+  });
+}
+function updateTabs() {
+  tabEls.forEach(x => {
+    const active = x.view === currentView && (x.view === 'tracker' || x.phase === currentPhase);
+    x.el.classList.toggle('active', active);
+    x.el.setAttribute('aria-selected', active ? 'true' : 'false');
+    x.el.tabIndex = active ? 0 : -1;
+    if (active) document.getElementById('main-content').setAttribute('aria-labelledby', x.el.id);
+  });
+}
+function selectTab(sel, opts = {}) {
+  currentView = sel.view;
+  if (sel.view === 'phase') currentPhase = sel.phase;
+  render();
+  if (!opts.keepFocus) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // ── HELPERS ───────────────────────────────────────────────────────────────────
-function addLabel(parent, text) {
+function addLabel(parent, text, extraClass) {
   const el = document.createElement('p');
-  el.className = 'section-label';
+  el.className = 'section-label' + (extraClass ? ' ' + extraClass : '');
   el.textContent = text;
   parent.appendChild(el);
 }
-
-function monthCompletedDays(mi) {
-  let c = 0;
-  for (let w = 0; w < N_WEEKS; w++)
-    for (let d = 0; d < 7; d++)
-      if (getCell(mi, w, d)) c++;
-  return c;
+function countDone(dates) { return dates.reduce((n, iso) => n + (isDone(iso) ? 1 : 0), 0); }
+const pctOf = (n, total) => total ? Math.min(100, Math.round((n / total) * 100)) : 0;
+function focusHeading() {
+  const h = document.querySelector('#main-content h2');
+  if (h) h.focus({ preventScroll: true });
 }
 
-// ── RENDER MONTH VIEW ─────────────────────────────────────────────────────────
-function renderMonthView() {
-  const m = MONTHS[currentMonth];
-  const mi = currentMonth;
+// ── RENDER PHASE VIEW ─────────────────────────────────────────────────────────
+function renderPhaseView() {
+  const p = PHASES[currentPhase];
+  const pi = currentPhase;
   const main = document.getElementById('main-content');
   main.innerHTML = '';
 
-  // header
+  let todayNote = '';
+  if (TODAY >= p.start && TODAY <= p.end) {
+    const wk = Math.floor((isoToUTC(TODAY) - isoToUTC(p.start)) / DAY_MS / 7) + 1;
+    todayNote = ` · Today is week ${wk} of ${WEEKS_PER_PHASE}`;
+  }
+
   const hdr = document.createElement('div');
   hdr.className = 'month-header';
-  hdr.style.borderLeftColor = m.accentColor;
+  hdr.style.borderLeftColor = p.accentColor;
   hdr.innerHTML = `
     <div class="month-header-left">
-      <h2>${m.name} — <span style="color:${m.accentColor};">${m.phase}</span></h2>
-      <span class="phase-tag" style="background:${m.phaseBg};color:${m.phaseColor};">${m.phase}</span>
-      <p class="focus-line">${m.focus}</p>
+      <h2 tabindex="-1">${p.name} — <span style="color:${p.phaseColor};">${p.phase}</span></h2>
+      <p class="phase-dates">${fmtRangeLong(p.start, p.end)} · ${WEEKS_PER_PHASE} weeks${todayNote}</p>
+      <span class="phase-tag" style="background:${p.phaseBg};color:${p.phaseColor};">${p.phase}</span>
+      <p class="focus-line">${p.focus}</p>
     </div>
-    <div class="coach-tip"><strong>🏅 Coach's note</strong>${m.tip}</div>`;
+    <div class="coach-tip"><strong>🏅 Coach's note</strong>${p.tip}</div>`;
   main.appendChild(hdr);
 
-  // week schedule label
   addLabel(main, 'Weekly schedule — every day has movement');
-
-  // week grid with completion dots
   const wg = document.createElement('div');
   wg.className = 'week-grid';
   const wgHead = document.createElement('div');
   wgHead.className = 'wg-head';
-  m.week.forEach(d => {
+  wgHead.setAttribute('aria-hidden', 'true');
+  p.week.forEach(d => {
     const s = document.createElement('span');
-    s.innerHTML = `<span class="day-full">${d.day}</span><span class="day-short">${d.day.slice(0,2)}</span>`;
+    s.textContent = d.day;
     wgHead.appendChild(s);
   });
   wg.appendChild(wgHead);
-
-  m.week.forEach((d, di) => {
+  p.week.forEach((d, di) => {
     const cell = document.createElement('div');
     cell.className = 'wg-cell' + (d.rest ? ' rest-day' : '');
-    cell.innerHTML = `<span class="wg-emoji">${d.emoji}</span><span class="wg-main">${d.main}</span><span class="wg-cardio">${d.cardio}</span><span class="wg-badge" style="background:${d.bb};color:${d.bc};">${d.badge}</span>`;
-
+    cell.innerHTML = `<span class="wg-day"><span class="sr-only">${WEEKDAY_FULL[di]}</span><span aria-hidden="true">${d.day}</span></span><span class="wg-emoji" aria-hidden="true">${d.emoji}</span><span class="wg-text"><span class="wg-main">${d.main}</span><span class="wg-cardio">${d.cardio}</span></span><span class="wg-badge" style="background:${d.bb};color:${d.bc};">${d.badge}</span>`;
     wg.appendChild(cell);
   });
   main.appendChild(wg);
 
-  // daily breakdown
   addLabel(main, 'Daily movement breakdown — every day, including rest day');
   const dc = document.createElement('div');
   dc.className = 'daily-cardio-card';
   dc.innerHTML = `<div class="dc-title">🚶 Light movement every day — rest day = 20 min walk, no exceptions</div>
-    <div class="dc-grid">${m.dailyCardio.map(d=>`<div class="dc-item"><div class="dc-day">${d.day}</div>${d.note}</div>`).join('')}</div>`;
+    <div class="dc-grid">${p.dailyCardio.map(d => `<div class="dc-item"><div class="dc-day">${d.day}</div>${d.note}</div>`).join('')}</div>
+    ${p.winter ? `<p class="winter-note"><strong>❄️ Winter option:</strong> ${p.winter}</p>` : ''}`;
   main.appendChild(dc);
 
-  // workout details
   addLabel(main, 'Workout details');
   const cards = document.createElement('div');
   cards.className = 'cards-2';
-  const mkCard = (emoji, iconBg, title, sub, items, dotColor) => {
+  const mkCard = (emoji, tone, title, sub, items) => {
     const c = document.createElement('div');
     c.className = 'workout-card';
-    c.innerHTML = `<div class="wc-header"><div class="wc-icon" style="background:${iconBg};">${emoji}</div><div><div class="wc-title">${title}</div><div class="wc-sub">${sub}</div></div></div>
-      <div class="wc-body">${items.map(it=>`<div class="wc-item"><div class="wc-dot-ind" style="background:${dotColor};"></div><span>${it}</span></div>`).join('')}</div>`;
+    c.innerHTML = `<div class="wc-header"><div class="wc-icon ${tone}" aria-hidden="true">${emoji}</div><div><div class="wc-title">${title}</div><div class="wc-sub">${sub}</div></div></div>
+      <div class="wc-body">${items.map(it => `<div class="wc-item"><div class="wc-dot-ind ${tone}"></div><span>${it}</span></div>`).join('')}</div>`;
     return c;
   };
-  cards.appendChild(mkCard('💪','#dbeafe','Strength Training',m.strength.sessions,m.strength.items,'#378ADD'));
-  cards.appendChild(mkCard('🏃','#dcfce7','Cardio & Running',m.cardio.sessions,m.cardio.items,'#2ea86e'));
+  cards.appendChild(mkCard('💪', 'blue', 'Strength Training', p.strength.sessions, p.strength.items));
+  cards.appendChild(mkCard('🏃', 'green', 'Cardio & Running', p.cardio.sessions, p.cardio.items));
   main.appendChild(cards);
 
-  // prehab
   addLabel(main, 'Prehab & stretching — 10 min at start or end of every session');
   const ph = document.createElement('div');
   ph.className = 'prehab-card';
-  ph.innerHTML = `<div class="prehab-header"><div class="wc-icon" style="background:#f0ecfc;font-size:16px;">🧘</div><div><div class="wc-title">Prehab Routine</div><div class="wc-sub">Ankle · Hip · Shoulder · Flexibility — rotate emphasis each week</div></div></div>
+  ph.innerHTML = `<div class="prehab-header"><div class="wc-icon purple" aria-hidden="true">🧘</div><div><div class="wc-title">Prehab Routine</div><div class="wc-sub">Ankle · Hip · Shoulder · Flexibility — rotate emphasis each week</div></div></div>
     <div class="prehab-grid">
-      <div class="prehab-section"><div class="prehab-section-title">🦵 Ankle & Lower Leg</div>${m.prehab.ankle.map(x=>`<div class="prehab-item">${x}</div>`).join('')}</div>
-      <div class="prehab-section"><div class="prehab-section-title">🍑 Hip & Glutes</div>${m.prehab.hip.map(x=>`<div class="prehab-item">${x}</div>`).join('')}</div>
-      <div class="prehab-section"><div class="prehab-section-title">💪 Shoulder & Upper Back</div>${m.prehab.shoulder.map(x=>`<div class="prehab-item">${x}</div>`).join('')}</div>
-      <div class="prehab-section"><div class="prehab-section-title">🌿 Flexibility & Stretch</div>${m.prehab.stretch.map(x=>`<div class="prehab-item">${x}</div>`).join('')}</div>
+      <div class="prehab-section"><div class="prehab-section-title">🦵 Ankle & Lower Leg</div>${p.prehab.ankle.map(x => `<div class="prehab-item">${x}</div>`).join('')}</div>
+      <div class="prehab-section"><div class="prehab-section-title">🍑 Hip & Glutes</div>${p.prehab.hip.map(x => `<div class="prehab-item">${x}</div>`).join('')}</div>
+      <div class="prehab-section"><div class="prehab-section-title">💪 Shoulder & Upper Back</div>${p.prehab.shoulder.map(x => `<div class="prehab-item">${x}</div>`).join('')}</div>
+      <div class="prehab-section"><div class="prehab-section-title">🌿 Flexibility & Stretch</div>${p.prehab.stretch.map(x => `<div class="prehab-item">${x}</div>`).join('')}</div>
     </div>`;
   main.appendChild(ph);
 
-  // outdoor
   addLabel(main, 'Outside activity — beyond the workout (aim for 45–60 min active daily)');
   const oc = document.createElement('div');
   oc.className = 'outdoor-card';
-  oc.innerHTML = `<div class="oc-title">☀️ Non-workout outdoor ideas for ${m.name}</div><div class="chips">${m.outdoor.map(c=>`<span class="chip">${c}</span>`).join('')}</div>`;
+  oc.innerHTML = `<div class="oc-title">🌲 Non-workout activity ideas for ${p.name}</div><div class="chips">${p.outdoor.map(c => `<span class="chip">${c}</span>`).join('')}</div>`;
   main.appendChild(oc);
 
-  // race week at BOTTOM for sep + oct
-  if (m.raceWeek) {
-    addLabel(main, 'Race week guidance — if doing an event this month');
-    const rw = document.createElement('div');
-    rw.className = 'race-week-card';
-    rw.innerHTML = `<div class="rw-title">${m.raceWeek.title}</div>
-      <p style="font-size:12.5px;color:var(--slate-mid);margin-bottom:12px;line-height:1.55;">${m.raceWeek.note}</p>
-      <div class="rw-grid">${m.raceWeek.days.map(d=>`<div class="rw-item"><div class="rw-day">${d.day}</div>${d.note}</div>`).join('')}</div>`;
-    main.appendChild(rw);
-  }
-
-  // october ongoing banner
-  if (mi === 4) {
+  if (p.final) {
     const banner = document.createElement('div');
     banner.className = 'ongoing-banner';
     banner.innerHTML = `<h3>This is just the beginning</h3>
-      <p>Five months of consistent work has built something real — strength, endurance, a daily movement habit, and the confidence that comes from doing hard things. Keep the same weekly rhythm going into November and beyond. One 10K a month is the new goal post, not a finish line.</p>
-      <span class="monthly-10k">🏅 One 10K per month — every month from here</span>`;
+      <p>${PHASES.length} phases — ${PHASES.length * WEEKS_PER_PHASE} weeks — of consistent work has built something real: strength, endurance, a daily movement habit, and the confidence that comes from doing hard things. Keep the same weekly rhythm going after ${fmtDate(PLAN_END, true)} and beyond. The plan ends here, but the habit doesn't: this is a way of life, not a finish line.</p>`;
     main.appendChild(banner);
   }
 
-  // nav
   const nav = document.createElement('div');
   nav.className = 'nav-row';
-  nav.innerHTML = mi > 0
-    ? `<button class="nav-btn ghost" onclick="goMonth(${mi-1})">← ${MONTHS[mi-1].name}</button>`
-    : `<span></span>`;
-  if (mi < MONTHS.length - 1)
-    nav.innerHTML += `<button class="nav-btn" onclick="goMonth(${mi+1})">Next: ${MONTHS[mi+1].name} →</button>`;
+  if (pi > 0) {
+    const prev = document.createElement('button');
+    prev.type = 'button'; prev.className = 'nav-btn ghost';
+    prev.textContent = `← ${PHASES[pi - 1].name}`;
+    prev.addEventListener('click', () => goPhase(pi - 1));
+    nav.appendChild(prev);
+  } else nav.appendChild(document.createElement('span'));
+  if (pi < PHASES.length - 1) {
+    const next = document.createElement('button');
+    next.type = 'button'; next.className = 'nav-btn';
+    next.textContent = `Next: ${PHASES[pi + 1].name} →`;
+    next.addEventListener('click', () => goPhase(pi + 1));
+    nav.appendChild(next);
+  }
   main.appendChild(nav);
 }
-
-function goMonth(i) { currentView='month'; currentMonth=i; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+function goPhase(i) { selectTab({ view: 'phase', phase: i }); focusHeading(); }
 
 // ── RENDER TRACKER VIEW ───────────────────────────────────────────────────────
+function showStorageWarning() {
+  const slot = document.getElementById('storage-warn');
+  if (slot) slot.hidden = false;
+}
 function renderTrackerView() {
   const main = document.getElementById('main-content');
   main.innerHTML = '';
 
+  const startDay = WEEKDAY_FULL[planDayIdx(PLAN_START)];
   const hdr = document.createElement('div');
   hdr.className = 'tracker-header';
-  hdr.innerHTML = `<h2>📋 Weekly Progress Tracker</h2>
-    <p>Tap any circle to mark that day as complete for that week. Up to 5 weeks tracked per month. Green = workout done · Orange = rest day walk done.</p>
+  hdr.innerHTML = `<h2 tabindex="-1">📋 Progress Tracker</h2>
+    <p>Tap a day to mark it complete. ${PHASES.length} phases × ${WEEKS_PER_PHASE} weeks, with real dates — weeks run ${startDay} to ${WEEKDAY_FULL[(planDayIdx(PLAN_START) + 6) % 7]} because the plan started on ${startDay}, ${fmtDate(PLAN_START, true)}. Green = workout done · Orange = rest day walk done.</p>
+    <p class="storage-warn" id="storage-warn" role="status" ${saveFailed ? '' : 'hidden'}>This browser isn't letting the page save, so ticks will be lost when the page closes.</p>
     <div class="tracker-legend">
-      <div class="tleg-item"><div class="tleg-dot" style="background:#2ea86e;"></div>Day completed</div>
-      <div class="tleg-item"><div class="tleg-dot" style="background:#e8870a;"></div>Rest day walk done</div>
-      <div class="tleg-item"><div class="tleg-dot" style="background:#e2e8f0;border:1.5px solid #cbd5e0;"></div>Not yet done</div>
+      <div class="tleg-item"><div class="tleg-dot done"></div>Day completed</div>
+      <div class="tleg-item"><div class="tleg-dot rest"></div>Rest day walk done</div>
+      <div class="tleg-item"><div class="tleg-dot todo"></div>Not yet done</div>
+      <div class="tleg-item"><div class="tleg-dot today"></div>Today</div>
     </div>`;
   main.appendChild(hdr);
 
-  MONTHS.forEach((m, mi) => {
-    const totalPossible = m.days;
-    const completed = monthCompletedDays(mi);
-    const pct = Math.round((completed / totalPossible) * 100);
+  PHASES.forEach((p, pi) => {
+    const completed = countDone(p.dates);
+    const pct = pctOf(completed, DAYS_PER_PHASE);
+    const open = expandedPhases.has(pi);
 
-    const block = document.createElement('div');
+    const block = document.createElement('section');
     block.className = 'tracker-month-block';
+    block.setAttribute('aria-labelledby', `tmb-title-${pi}`);
 
-    // block header
     const bh = document.createElement('div');
     bh.className = 'tmb-header';
-    bh.innerHTML = `<div class="tmb-header-left">
-        <div>
-          <div class="tmb-title">${m.name}</div>
-          <div class="tmb-phase">${m.phase}</div>
+    bh.innerHTML = `<button type="button" class="tmb-toggle" aria-expanded="${open}" aria-controls="tmb-body-${pi}">
+        <span class="tmb-chev" aria-hidden="true">▶</span>
+        <span><span class="tmb-title" id="tmb-title-${pi}">${p.name} · ${p.phase}${pi === TODAY_PHASE ? ' (now)' : ''}</span><span class="tmb-phase">${fmtRangeLong(p.start, p.end)}</span></span>
+      </button>
+      <div class="tmb-right">
+        <div class="tmb-stats" aria-live="polite">
+          <div class="tmb-progress" data-phase-progress="${pi}">${completed} / ${DAYS_PER_PHASE} days</div>
+          <div class="tmb-pct" data-phase-pct="${pi}">${pct}% complete</div>
         </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:14px;">
-        <div style="text-align:right;">
-          <div class="tmb-progress" data-month-progress="${mi}">${completed} / ${totalPossible} days</div>
-          <div style="font-size:9px;opacity:0.5;text-transform:uppercase;letter-spacing:.06em;" data-month-pct="${mi}">${pct}% complete</div>
-        </div>
-        <button class="reset-btn" onclick="doReset(${mi})">Reset</button>
+        <button type="button" class="reset-btn" aria-label="Reset ${p.name} tracking">Reset</button>
       </div>`;
+    bh.querySelector('.tmb-toggle').addEventListener('click', e => {
+      const btn = e.currentTarget;
+      const body = document.getElementById(`tmb-body-${pi}`);
+      const nowOpen = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(nowOpen));
+      body.hidden = !nowOpen;
+      if (nowOpen) expandedPhases.add(pi); else expandedPhases.delete(pi);
+    });
+    bh.querySelector('.reset-btn').addEventListener('click', () => doReset(pi));
     block.appendChild(bh);
 
-    // progress bar
-    const pbWrap = document.createElement('div');
-    pbWrap.style = 'padding:10px 18px 0;background:#f8faf8;border-bottom:1px solid var(--border);';
-    pbWrap.innerHTML = `<div class="ts-bar-track" style="margin-bottom:10px;"><div class="ts-bar-fill" data-month-bar="${mi}" style="width:${pct}%;"></div></div>`;
-    block.appendChild(pbWrap);
+    const body = document.createElement('div');
+    body.className = 'tmb-body';
+    body.id = `tmb-body-${pi}`;
+    body.hidden = !open;
 
-    // weeks
-    for (let wi = 0; wi < N_WEEKS; wi++) {
-      const weekDone = m.week.filter((_, di) => getCell(mi, wi, di)).length;
+    const pb = document.createElement('div');
+    pb.className = 'tracker-pb';
+    pb.innerHTML = `<div class="ts-bar-track" role="progressbar" aria-label="${p.name} progress" aria-valuemin="0" aria-valuemax="${DAYS_PER_PHASE}" aria-valuenow="${completed}" data-phase-bar-track="${pi}"><div class="ts-bar-fill" data-phase-bar="${pi}" style="width:${pct}%;"></div></div>`;
+    body.appendChild(pb);
+
+    for (let wi = 0; wi < WEEKS_PER_PHASE; wi++) {
+      const weekDates = p.dates.slice(wi * 7, wi * 7 + 7);
       const wSection = document.createElement('div');
       wSection.className = 'tracker-week';
-
       const wHdr = document.createElement('div');
       wHdr.className = 'tracker-week-header';
-      wHdr.innerHTML = `<span class="twh-label">${WEEK_LABELS[wi]}</span><span class="twh-count" data-week-count="${mi}-${wi}">${weekDone}/7 days</span>`;
+      wHdr.innerHTML = `<span class="twh-label">Week ${wi + 1} · ${fmtRangeShort(weekDates[0], weekDates[6])}</span><span class="twh-count" data-week-count="${pi}-${wi}">${countDone(weekDates)}/7 days</span>`;
       wSection.appendChild(wHdr);
 
       const daysRow = document.createElement('div');
       daysRow.className = 'tracker-days';
-      m.week.forEach((d, di) => {
-        const dd = document.createElement('div');
-        dd.className = 'tracker-day' + (d.rest ? ' rest-bg' : '');
-        const done = getCell(mi, wi, di);
-        const dotClass = done ? (d.rest ? 'td-dot done-rest' : 'td-dot done') : 'td-dot';
-        dd.innerHTML = `<div class="td-name">${d.day}</div>
-          <div class="td-type">${d.badge}</div>
-          <div class="${dotClass}" data-cell="${mi}-${wi}-${di}" onclick="doToggle(${mi},${wi},${di})"></div>`;
-        daysRow.appendChild(dd);
+      weekDates.forEach(iso => {
+        const di = planDayIdx(iso);
+        const d = p.week[di];
+        const done = isDone(iso);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tracker-day' + (d.rest ? ' rest-bg' : '') + (done ? ' done' : '') + (iso === TODAY ? ' today' : '');
+        b.setAttribute('role', 'checkbox');
+        b.setAttribute('aria-checked', done ? 'true' : 'false');
+        b.setAttribute('aria-label', `${WEEKDAY_FULL[di]} ${fmtDate(iso, true)}${iso === TODAY ? ' (today)' : ''} — ${d.badge}: ${d.main}`);
+        b.dataset.date = iso;
+        b.dataset.phase = pi;
+        b.dataset.week = wi;
+        b.innerHTML = `<span class="td-name">${d.day}</span><span class="td-date">${fmtDate(iso)}</span><span class="td-type">${d.badge}</span><span class="td-dot"></span>`;
+        b.addEventListener('click', () => doToggle(b));
+        daysRow.appendChild(b);
       });
       wSection.appendChild(daysRow);
-      block.appendChild(wSection);
+      body.appendChild(wSection);
     }
-
+    block.appendChild(body);
     main.appendChild(block);
   });
 
-  // overall summary
-  const total = MONTHS.reduce((s, m) => s + m.days, 0);
-  const allDone = MONTHS.reduce((s, _, mi) => s + monthCompletedDays(mi), 0);
-  const overallPct = Math.round((allDone / total) * 100);
-  const summCard = document.createElement('div');
-  summCard.style = 'background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-top:4px;';
-  summCard.innerHTML = `<p class="section-label" style="margin-top:0;">Overall 5-month progress</p>
-    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px;">
+  const allDone = PHASES.reduce((s, p) => s + countDone(p.dates), 0);
+  const overallPct = pctOf(allDone, TOTAL_DAYS);
+  const summ = document.createElement('div');
+  summ.className = 'tracker-summary';
+  summ.innerHTML = `<p class="section-label flush">Overall ${PHASES.length}-phase progress</p>
+    <div class="ts-row" aria-live="polite">
       <div class="ts-stat"><span class="ts-num" id="overall-done">${allDone}</span><span class="ts-label">Days logged</span></div>
-      <div class="ts-stat"><span class="ts-num" id="overall-rem">${total - allDone}</span><span class="ts-label">Days remaining</span></div>
+      <div class="ts-stat"><span class="ts-num" id="overall-rem">${Math.max(0, TOTAL_DAYS - allDone)}</span><span class="ts-label">Days remaining</span></div>
       <div class="ts-stat"><span class="ts-num" id="overall-pct">${overallPct}%</span><span class="ts-label">Complete</span></div>
       <div class="ts-bar-wrap">
-        <div class="ts-bar-label"><span>Progress</span><span>${allDone}/${total}</span></div>
-        <div class="ts-bar-track"><div class="ts-bar-fill" id="overall-bar" style="width:${overallPct}%;"></div></div>
+        <div class="ts-bar-label"><span>Progress</span><span id="overall-frac">${allDone}/${TOTAL_DAYS}</span></div>
+        <div class="ts-bar-track" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="${TOTAL_DAYS}" aria-valuenow="${allDone}" id="overall-bar-track"><div class="ts-bar-fill" id="overall-bar" style="width:${overallPct}%;"></div></div>
       </div>
     </div>`;
-  main.appendChild(summCard);
+  main.appendChild(summ);
 }
 
-function doToggle(mi, wi, di) {
-  toggleCell(mi, wi, di);
-  const done = getCell(mi, wi, di);
-  const isRest = MONTHS[mi].week[di].rest;
-  // update just the clicked dot
-  const dotEl = document.querySelector(`[data-cell="${mi}-${wi}-${di}"]`);
-  if (dotEl) {
-    dotEl.className = done ? (isRest ? 'td-dot done-rest' : 'td-dot done') : 'td-dot';
-  }
-  // update the week count for this week row
-  const weekDone = MONTHS[mi].week.filter((_, d2) => getCell(mi, wi, d2)).length;
-  const whEl = document.querySelector(`[data-week-count="${mi}-${wi}"]`);
-  if (whEl) whEl.textContent = `${weekDone}/7 days`;
-  // update month progress bar and count
-  const completed = monthCompletedDays(mi);
-  const totalPossible = MONTHS[mi].days;
-  const pct = Math.round((completed / totalPossible) * 100);
-  const progEl = document.querySelector(`[data-month-progress="${mi}"]`);
-  if (progEl) { progEl.textContent = `${completed} / ${totalPossible} days`; }
-  const pctEl = document.querySelector(`[data-month-pct="${mi}"]`);
-  if (pctEl) { pctEl.textContent = `${pct}% complete`; }
-  const barEl = document.querySelector(`[data-month-bar="${mi}"]`);
-  if (barEl) { barEl.style.width = pct + '%'; }
-  // update overall summary
-  const allDone = MONTHS.reduce((s, _, m2) => s + monthCompletedDays(m2), 0);
-  const total = MONTHS.reduce((s, m2) => s + m2.days, 0);
-  const overallPct = Math.round((allDone / total) * 100);
-  const ovDone = document.getElementById('overall-done');
-  const ovRem = document.getElementById('overall-rem');
-  const ovPct = document.getElementById('overall-pct');
+function doToggle(btn) {
+  const iso = btn.dataset.date;
+  const pi = Number(btn.dataset.phase);
+  const wi = Number(btn.dataset.week);
+  toggleDay(iso);
+  const done = isDone(iso);
+  btn.classList.toggle('done', done);
+  btn.setAttribute('aria-checked', done ? 'true' : 'false');
+
+  const p = PHASES[pi];
+  const weekDates = p.dates.slice(wi * 7, wi * 7 + 7);
+  const wEl = document.querySelector(`[data-week-count="${pi}-${wi}"]`);
+  if (wEl) wEl.textContent = `${countDone(weekDates)}/7 days`;
+
+  const completed = countDone(p.dates);
+  const pct = pctOf(completed, DAYS_PER_PHASE);
+  const progEl = document.querySelector(`[data-phase-progress="${pi}"]`);
+  if (progEl) progEl.textContent = `${completed} / ${DAYS_PER_PHASE} days`;
+  const pctEl = document.querySelector(`[data-phase-pct="${pi}"]`);
+  if (pctEl) pctEl.textContent = `${pct}% complete`;
+  const barEl = document.querySelector(`[data-phase-bar="${pi}"]`);
+  if (barEl) barEl.style.width = pct + '%';
+  const trackEl = document.querySelector(`[data-phase-bar-track="${pi}"]`);
+  if (trackEl) trackEl.setAttribute('aria-valuenow', completed);
+
+  const allDone = PHASES.reduce((s, ph) => s + countDone(ph.dates), 0);
+  const overallPct = pctOf(allDone, TOTAL_DAYS);
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('overall-done', allDone);
+  set('overall-rem', Math.max(0, TOTAL_DAYS - allDone));
+  set('overall-pct', overallPct + '%');
+  set('overall-frac', `${allDone}/${TOTAL_DAYS}`);
   const ovBar = document.getElementById('overall-bar');
-  if (ovDone) ovDone.textContent = allDone;
-  if (ovRem) ovRem.textContent = total - allDone;
-  if (ovPct) ovPct.textContent = overallPct + '%';
   if (ovBar) ovBar.style.width = overallPct + '%';
+  const ovTrack = document.getElementById('overall-bar-track');
+  if (ovTrack) ovTrack.setAttribute('aria-valuenow', allDone);
 }
 
-function doReset(mi) {
-  if (confirm(`Reset all tracking for ${MONTHS[mi].name}?`)) { resetMonth(mi); renderTrackerView(); }
+function doReset(pi) {
+  const p = PHASES[pi];
+  let ok = false;
+  try { ok = window.confirm(`Reset all tracking for ${p.name} (${fmtRangeLong(p.start, p.end)})?`); } catch (e) { ok = false; }
+  if (!ok) return;
+  p.dates.forEach(iso => { delete trackData[iso]; });
+  saveTrack();
+  renderTrackerView();
 }
 
 // ── MAIN RENDER ───────────────────────────────────────────────────────────────
 function render() {
-  renderTabs();
-  if (currentView === 'tracker') {
-    renderTrackerView();
-  } else {
-    renderMonthView();
-  }
+  updateTabs();
+  if (currentView === 'tracker') renderTrackerView();
+  else renderPhaseView();
 }
 
+buildTabs();
 render();
 </script>
 </body>
